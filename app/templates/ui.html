@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Weather Comfort — UI</title>
+        <link rel="stylesheet" href="/static/ui.css" />
+    </head>
+    <body>
+        <div class="wrap">
+            <header>
+                <div class="title">
+                    <h1>Weather Comfort</h1>
+                    <p>
+                        Личный кабинет: настройте локацию, посчитайте индекс
+                        комфорта на ближайшие дни и посмотрите историю
+                        результатов.
+                    </p>
+                </div>
+                <div class="pillrow">
+                    <div class="pill">
+                        <strong>Документация</strong> <a href="/docs">/docs</a>
+                    </div>
+                    <div class="pill statusline" title="Статус сервера">
+                        <span id="apiDot" class="dot"></span>
+                        <span id="apiText" class="mono">online…</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="grid">
+                <section class="card">
+                    <h2>1) Регистрация / обновление пользователя</h2>
+                    <div class="row">
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input
+                                id="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="lat">Широта (lat)</label>
+                            <input
+                                id="lat"
+                                placeholder="55.7558"
+                                inputmode="decimal"
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="lon">Долгота (lon)</label>
+                            <input
+                                id="lon"
+                                placeholder="37.6176"
+                                inputmode="decimal"
+                            />
+                        </div>
+                        <div class="field">
+                            <label for="days">Дней прогноза (1..10)</label>
+                            <input
+                                id="days"
+                                placeholder="3"
+                                inputmode="numeric"
+                            />
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button id="btnRegister">Сохранить</button>
+                        <button id="btnUseDemo" class="secondary">
+                            Заполнить пример
+                        </button>
+                        <span class="badge right"
+                            ><span class="muted">user_id:</span>
+                            <strong class="mono" id="userIdOut">—</strong></span
+                        >
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h2>2) Запуск расчёта</h2>
+                    <div class="row">
+                        <div class="field">
+                            <label for="userIdRun">user_id</label>
+                            <input
+                                id="userIdRun"
+                                placeholder="1"
+                                inputmode="numeric"
+                            />
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button id="btnRun">Запустить</button>
+                        <button id="btnRunFromSaved" class="secondary">
+                            Взять сохранённый user_id
+                        </button>
+                    </div>
+                    <div class="divider"></div>
+                    <div id="runSummary" class="small muted">
+                        Пока нет данных. Нажмите "Запустить".
+                    </div>
+                    <div id="runBars" class="bars" style="display: none"></div>
+                    <div id="runTableWrap" style="margin-top: 10px"></div>
+                </section>
+
+                <section class="card" style="grid-column: 1 / -1">
+                    <h2>3) История (до 30 записей)</h2>
+                    <div class="row">
+                        <div class="field">
+                            <label for="userIdHistory">user_id</label>
+                            <input
+                                id="userIdHistory"
+                                placeholder="1"
+                                inputmode="numeric"
+                            />
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button id="btnHistory">Показать</button>
+                        <button id="btnHistoryFromSaved" class="secondary">
+                            Взять сохранённый user_id
+                        </button>
+                    </div>
+                    <div class="divider"></div>
+                    <div id="historyTableWrap"></div>
+                </section>
+            </div>
+        </div>
+
+        <div id="toast" class="toast">
+            <div class="head">
+                <div class="kind" id="toastKind">Info</div>
+                <button
+                    id="toastClose"
+                    class="secondary"
+                    style="padding: 8px 10px"
+                >
+                    Закрыть
+                </button>
+            </div>
+            <div class="body" id="toastBody"></div>
+        </div>
+        <script src="/static/ui.js"></script>
+    </body>
+</html>
